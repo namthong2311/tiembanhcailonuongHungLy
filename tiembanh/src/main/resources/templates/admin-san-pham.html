@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Kho và giá')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container mt-3">
+  <h4>Tồn kho và giá bán</h4>
+  <table class="table align-middle">
+    <tr><th>Bánh</th><th>Giá (đ)</th><th>Tồn kho</th><th></th></tr>
+    <tr th:each="s : ${sanPhams}">
+      <td th:text="${s.ten}"></td>
+      <td><input name="gia" type="number" min="0" step="1000" th:value="${s.gia.longValue()}"
+                 th:attr="form='f' + ${s.id}" class="form-control"></td>
+      <td><input name="tonKho" type="number" min="0" th:value="${s.tonKho}"
+                 th:attr="form='f' + ${s.id}" class="form-control"></td>
+      <td>
+        <form th:id="'f' + ${s.id}" th:action="@{/admin/san-pham/{id}(id=${s.id})}" method="post">
+          <button class="btn btn-sm btn-primary">Lưu</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+</div></body></html>

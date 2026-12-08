@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Tiệm Bánh Kem')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div th:replace="~{fragments :: thongbao}"></div>
+<div class="container mt-3">
+  <h4>Sản phẩm</h4>
+  <div class="row">
+    <div class="col-md-4 mb-3" th:each="s : ${sanPhams}">
+      <div class="card h-100"><div class="card-body">
+        <h5 th:text="${s.ten}"></h5>
+        <p th:text="${s.moTa}"></p>
+        <p class="fw-bold" th:text="${#numbers.formatDecimal(s.gia,0,'POINT',0,'COMMA')} + ' đ'"></p>
+        <p>Còn lại: <span th:text="${s.tonKho}"></span></p>
+        <form sec:authorize="hasRole('KHACH')" th:action="@{/khach/dat-mua}" method="post" class="d-flex gap-2">
+          <input type="hidden" name="sanPhamId" th:value="${s.id}">
+          <input type="number" name="soLuong" value="1" min="1" class="form-control" style="width:80px">
+          <button class="btn btn-primary" th:disabled="${s.tonKho == 0}">Đặt mua</button>
+        </form>
+        <a sec:authorize="!isAuthenticated()" href="/login" class="btn btn-outline-primary">Đăng nhập để mua</a>
+      </div></div>
+    </div>
+  </div>
+
+  <h4 class="mt-4">Đánh giá về cửa hàng</h4>
+  <form sec:authorize="hasRole('KHACH')" th:action="@{/khach/danh-gia}" method="post" class="mb-3">
+    <select name="soSao" class="form-select mb-2" style="width:120px">
+      <option th:each="i : ${#numbers.sequence(5,1,-1)}" th:value="${i}" th:text="${i} + ' ★'"></option>
+    </select>
+    <textarea name="noiDung" class="form-control mb-2" maxlength="1000" required placeholder="Chia sẻ trải nghiệm của bạn"></textarea>
+    <button class="btn btn-success">Gửi đánh giá</button>
+  </form>
+  <div th:each="d : ${danhGias}" class="border rounded p-2 mb-2">
+    <b th:text="${d.khach.hoTen}"></b> – <span th:text="${d.soSao} + ' ★'"></span>
+    <p class="mb-0" th:text="${d.noiDung}"></p>
+  </div>
+</div></body></html>

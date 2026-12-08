@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản lý đơn hàng')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container mt-3">
+  <h4>Tất cả đơn hàng</h4>
+  <table class="table">
+    <tr><th>Mã</th><th>Khách</th><th>SĐT</th><th>Địa chỉ</th><th>Bánh</th><th>SL</th><th>Tổng</th><th>Trạng thái</th><th>Cập nhật</th></tr>
+    <tr th:each="d : ${donHangs}">
+      <td th:text="${d.id}"></td>
+      <td th:text="${d.khach.hoTen}"></td>
+      <td th:text="${d.khach.soDienThoai}"></td>
+      <td th:text="${d.khach.diaChi}"></td>
+      <td th:text="${d.sanPham.ten}"></td>
+      <td th:text="${d.soLuong}"></td>
+      <td th:text="${#numbers.formatDecimal(d.tongTien,0,'POINT',0,'COMMA')} + ' đ'"></td>
+      <td th:text="${d.trangThai}"></td>
+      <td>
+        <form th:if="${d.trangThai != 'DA_HUY'}" th:action="@{/admin/don-hang/{id}/trang-thai(id=${d.id})}" method="post" class="d-flex gap-1">
+          <select name="trangThai" class="form-select form-select-sm">
+            <option value="DANG_LAM">Đang làm</option>
+            <option value="DA_GIAO">Đã giao</option>
+          </select>
+          <button class="btn btn-sm btn-primary">Lưu</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+</div></body></html>

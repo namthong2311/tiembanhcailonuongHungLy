@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Đơn của tôi')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div th:replace="~{fragments :: thongbao}"></div>
+<div class="container mt-3">
+  <h4>Đơn hàng của tôi</h4>
+  <table class="table">
+    <tr><th>Mã</th><th>Bánh</th><th>SL</th><th>Tổng tiền</th><th>Ngày đặt</th><th>Trạng thái</th><th></th></tr>
+    <tr th:each="d : ${donHangs}">
+      <td th:text="${d.id}"></td>
+      <td th:text="${d.sanPham.ten}"></td>
+      <td th:text="${d.soLuong}"></td>
+      <td th:text="${#numbers.formatDecimal(d.tongTien,0,'POINT',0,'COMMA')} + ' đ'"></td>
+      <td th:text="${#temporals.format(d.ngayDat,'dd/MM/yyyy HH:mm')}"></td>
+      <td th:text="${d.trangThai}"></td>
+      <td>
+        <form th:if="${d.trangThai == 'DA_DAT'}" th:action="@{/khach/huy/{id}(id=${d.id})}" method="post">
+          <button class="btn btn-sm btn-outline-danger">Hủy đơn</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+</div></body></html>
