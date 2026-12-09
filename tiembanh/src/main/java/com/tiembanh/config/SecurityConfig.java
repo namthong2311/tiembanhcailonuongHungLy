@@ -12,7 +12,7 @@ public class SecurityConfig {
   @Bean
   SecurityFilterChain chain(HttpSecurity http) throws Exception {
     http.authorizeHttpRequests(a -> a
-        .requestMatchers("/", "/login", "/register").permitAll()
+        .requestMatchers("/", "/login", "/register", "/robots.txt", "/sitemap.xml").permitAll()
         .requestMatchers("/admin/**").hasRole("ADMIN")
         .requestMatchers("/khach/**").hasRole("KHACH")
         .anyRequest().authenticated())
