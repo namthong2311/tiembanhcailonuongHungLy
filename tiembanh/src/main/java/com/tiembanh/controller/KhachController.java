@@ -5,6 +5,7 @@ import com.tiembanh.entity.TaiKhoan;
 import com.tiembanh.repository.*;
 import com.tiembanh.service.CuaHangService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,7 +24,7 @@ public class KhachController {
 
   @GetMapping("/")
   public String home(Model m) {
-    m.addAttribute("sanPhams", sp.findAll());
+    m.addAttribute("sanPhams", sp.findAll(Sort.by("id")));
     m.addAttribute("danhGias", dg.findAllByOrderByNgayTaoDesc());
     return "index";
   }
