@@ -1,24 +1,27 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Kho và giá')}"></head>
+<head th:replace="~{fragments :: head('Sản phẩm và kho')}"></head>
 <body>
-<nav th:replace="~{fragments :: nav}"></nav>
+<header th:replace="~{fragments :: nav('kho')}"></header>
 <div th:replace="~{fragments :: thongbao}"></div>
-<div class="container mt-3">
-  <h4>Tồn kho và giá bán</h4>
-  <table class="table align-middle">
-    <tr><th>Bánh</th><th>Giá (đ)</th><th>Tồn kho</th><th></th></tr>
+<div class="container my-4">
+  <h2 class="tieu-de">Tồn kho và giá bán</h2>
+  <table class="bang">
+    <thead><tr><th style="width:70px">Mã</th><th>Tên bánh</th><th style="width:220px">Giá bán (đ)</th><th style="width:160px">Tồn kho</th><th style="width:110px"></th></tr></thead>
+    <tbody>
     <tr th:each="s : ${sanPhams}">
-      <td th:text="${s.ten}"></td>
+      <td class="giua" th:text="${s.id}"></td>
+      <td class="fw-semibold" th:text="${s.ten}"></td>
       <td><input name="gia" type="number" min="0" step="1000" th:value="${s.gia.longValue()}"
-                 th:attr="form='f' + ${s.id}" class="form-control"></td>
+                 th:attr="form='f' + ${s.id}" class="form-control text-end"></td>
       <td><input name="tonKho" type="number" min="0" th:value="${s.tonKho}"
-                 th:attr="form='f' + ${s.id}" class="form-control"></td>
-      <td>
-        <form th:id="'f' + ${s.id}" th:action="@{/admin/san-pham/{id}(id=${s.id})}" method="post">
-          <button class="btn btn-sm btn-primary">Lưu</button>
+                 th:attr="form='f' + ${s.id}" class="form-control text-end"></td>
+      <td class="giua">
+        <form th:id="'f' + ${s.id}" th:action="@{/admin/san-pham/{id}(id=${s.id})}" method="post" class="m-0">
+          <button class="btn-hong">Lưu</button>
         </form>
       </td>
     </tr>
+    </tbody>
   </table>
 </div></body></html>

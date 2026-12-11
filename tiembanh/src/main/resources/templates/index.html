@@ -1,38 +1,61 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head th:replace="~{fragments :: head('Tiệm Bánh Kem')}"></head>
+<head th:replace="~{fragments :: head('Cửa Hàng Bánh Kem Hưng Lý')}"></head>
 <body>
-<nav th:replace="~{fragments :: nav}"></nav>
+<header th:replace="~{fragments :: nav('home')}"></header>
 <div th:replace="~{fragments :: thongbao}"></div>
-<div class="container mt-3">
-  <h4>Sản phẩm</h4>
-  <div class="row">
-    <div class="col-md-4 mb-3" th:each="s : ${sanPhams}">
-      <div class="card h-100"><div class="card-body">
-        <h5 th:text="${s.ten}"></h5>
-        <p th:text="${s.moTa}"></p>
-        <p class="fw-bold" th:text="${#numbers.formatDecimal(s.gia,0,'POINT',0,'COMMA')} + ' đ'"></p>
-        <p>Còn lại: <span th:text="${s.tonKho}"></span></p>
-        <form sec:authorize="hasRole('KHACH')" th:action="@{/khach/dat-mua}" method="post" class="d-flex gap-2">
-          <input type="hidden" name="sanPhamId" th:value="${s.id}">
-          <input type="number" name="soLuong" value="1" min="1" class="form-control" style="width:80px">
-          <button class="btn btn-primary" th:disabled="${s.tonKho == 0}">Đặt mua</button>
+<div class="container my-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <h2 class="tieu-de">Chọn bánh</h2>
+      <div class="row g-3">
+        <div class="col-md-6" th:each="s : ${sanPhams}">
+          <div class="the banh">
+            <div class="anh">🍰</div>
+            <h5 class="fw-bold mb-1" th:text="${s.ten}"></h5>
+            <p class="text-secondary small flex-grow-1" th:text="${s.moTa}"></p>
+            <div class="d-flex justify-content-between align-items-end mb-3">
+              <span class="gia" th:text="${#numbers.formatDecimal(s.gia,0,'POINT',0,'COMMA')} + ' đ'"></span>
+              <span class="small" th:classappend="${s.tonKho == 0} ? 'het'">
+                <span th:if="${s.tonKho > 0}">Tồn kho: <b th:text="${s.tonKho}"></b></span>
+                <span th:if="${s.tonKho == 0}">Hết hàng</span></span>
+            </div>
+            <form sec:authorize="hasRole('KHACH')" th:action="@{/khach/dat-mua}" method="post" class="d-flex gap-2">
+              <input type="hidden" name="sanPhamId" th:value="${s.id}">
+              <input type="number" name="soLuong" value="1" min="1" th:max="${s.tonKho}" class="form-control" style="width:90px">
+              <button class="btn-hong flex-grow-1" th:disabled="${s.tonKho == 0}">Đặt mua</button>
+            </form>
+            <a sec:authorize="!isAuthenticated()" href="/login" class="btn-vien text-center text-decoration-none">Đăng nhập để mua</a>
+            <span sec:authorize="hasRole('ADMIN')" class="text-secondary small">Tài khoản quản lý không đặt mua.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <h2 class="tieu-de">Đánh giá cửa hàng</h2>
+      <div class="the p-3 mb-3" sec:authorize="hasRole('KHACH')">
+        <form th:action="@{/khach/danh-gia}" method="post">
+          <select name="soSao" class="form-select mb-2">
+            <option th:each="i : ${#numbers.sequence(5,1,-1)}" th:value="${i}" th:text="${i} + ' sao'"></option>
+          </select>
+          <textarea name="noiDung" class="form-control mb-2" rows="3" maxlength="1000" required placeholder="Chia sẻ trải nghiệm của bạn"></textarea>
+          <button class="btn-hong w-100">Gửi đánh giá</button>
         </form>
-        <a sec:authorize="!isAuthenticated()" href="/login" class="btn btn-outline-primary">Đăng nhập để mua</a>
-      </div></div>
+      </div>
+      <div class="the">
+        <div th:if="${#lists.isEmpty(danhGias)}" class="p-3 text-secondary">Chưa có đánh giá nào.</div>
+        <div th:each="d : ${danhGias}" class="danh-gia">
+          <div class="d-flex justify-content-between">
+            <b th:text="${d.khach.hoTen}"></b>
+            <span class="sao" th:text="${'★'.repeat(d.soSao) + '☆'.repeat(5 - d.soSao)}"></span>
+          </div>
+          <div class="small text-secondary" th:text="${#temporals.format(d.ngayTao,'dd/MM/yyyy HH:mm')}"></div>
+          <p class="mb-0 mt-1" th:text="${d.noiDung}"></p>
+        </div>
+      </div>
     </div>
   </div>
-
-  <h4 class="mt-4">Đánh giá về cửa hàng</h4>
-  <form sec:authorize="hasRole('KHACH')" th:action="@{/khach/danh-gia}" method="post" class="mb-3">
-    <select name="soSao" class="form-select mb-2" style="width:120px">
-      <option th:each="i : ${#numbers.sequence(5,1,-1)}" th:value="${i}" th:text="${i} + ' ★'"></option>
-    </select>
-    <textarea name="noiDung" class="form-control mb-2" maxlength="1000" required placeholder="Chia sẻ trải nghiệm của bạn"></textarea>
-    <button class="btn btn-success">Gửi đánh giá</button>
-  </form>
-  <div th:each="d : ${danhGias}" class="border rounded p-2 mb-2">
-    <b th:text="${d.khach.hoTen}"></b> – <span th:text="${d.soSao} + ' ★'"></span>
-    <p class="mb-0" th:text="${d.noiDung}"></p>
-  </div>
-</div></body></html>
+</div>
+<footer class="chan">© Cửa Hàng Bánh Kem Hưng Lý</footer>
+</body></html>

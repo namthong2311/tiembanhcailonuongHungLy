@@ -1,30 +1,42 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Quản lý đơn hàng')}"></head>
+<head th:replace="~{fragments :: head('Hóa đơn')}"></head>
 <body>
-<nav th:replace="~{fragments :: nav}"></nav>
-<div class="container mt-3">
-  <h4>Tất cả đơn hàng</h4>
-  <table class="table">
-    <tr><th>Mã</th><th>Khách</th><th>SĐT</th><th>Địa chỉ</th><th>Bánh</th><th>SL</th><th>Tổng</th><th>Trạng thái</th><th>Cập nhật</th></tr>
+<header th:replace="~{fragments :: nav('don')}"></header>
+<div th:replace="~{fragments :: thongbao}"></div>
+<div class="container my-4">
+  <h2 class="tieu-de">Tất cả hóa đơn</h2>
+  <div class="table-responsive">
+  <table class="bang">
+    <thead><tr><th>Mã</th><th>Khách hàng</th><th>SĐT</th><th>Địa chỉ</th><th>Bánh</th><th>SL</th><th>Tổng tiền</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(donHangs)}"><td colspan="9" class="giua text-secondary py-4">Chưa có đơn hàng nào.</td></tr>
     <tr th:each="d : ${donHangs}">
-      <td th:text="${d.id}"></td>
+      <td class="giua" th:text="${d.id}"></td>
       <td th:text="${d.khach.hoTen}"></td>
       <td th:text="${d.khach.soDienThoai}"></td>
       <td th:text="${d.khach.diaChi}"></td>
       <td th:text="${d.sanPham.ten}"></td>
-      <td th:text="${d.soLuong}"></td>
-      <td th:text="${#numbers.formatDecimal(d.tongTien,0,'POINT',0,'COMMA')} + ' đ'"></td>
-      <td th:text="${d.trangThai}"></td>
+      <td class="giua" th:text="${d.soLuong}"></td>
+      <td class="so fw-bold" th:text="${#numbers.formatDecimal(d.tongTien,0,'POINT',0,'COMMA')} + ' đ'"></td>
+      <td class="giua" th:switch="${d.trangThai}">
+        <span th:case="'DA_DAT'" class="nhan nhan-dat">Đã đặt</span>
+        <span th:case="'DANG_LAM'" class="nhan nhan-lam">Đang làm</span>
+        <span th:case="'DA_GIAO'" class="nhan nhan-giao">Đã giao</span>
+        <span th:case="'DA_HUY'" class="nhan nhan-huy">Đã hủy</span>
+        <span th:case="*" class="nhan nhan-huy" th:text="${d.trangThai}"></span>
+      </td>
       <td>
-        <form th:if="${d.trangThai != 'DA_HUY'}" th:action="@{/admin/don-hang/{id}/trang-thai(id=${d.id})}" method="post" class="d-flex gap-1">
+        <form th:if="${d.trangThai != 'DA_HUY'}" th:action="@{/admin/don-hang/{id}/trang-thai(id=${d.id})}" method="post" class="d-flex gap-1 m-0">
           <select name="trangThai" class="form-select form-select-sm">
-            <option value="DANG_LAM">Đang làm</option>
-            <option value="DA_GIAO">Đã giao</option>
+            <option value="DANG_LAM" th:selected="${d.trangThai == 'DANG_LAM'}">Đang làm</option>
+            <option value="DA_GIAO" th:selected="${d.trangThai == 'DA_GIAO'}">Đã giao</option>
           </select>
-          <button class="btn btn-sm btn-primary">Lưu</button>
+          <button class="btn-hong btn-sm py-1 px-3">Lưu</button>
         </form>
       </td>
     </tr>
+    </tbody>
   </table>
+  </div>
 </div></body></html>

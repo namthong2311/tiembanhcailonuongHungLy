@@ -2,27 +2,81 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head(title)">
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${title}">Tiệm bánh</title>
+  <title th:text="${title}">Cửa Hàng Bánh Kem Hưng Lý</title>
+  <meta name="description" content="Cửa Hàng Bánh Kem Hưng Lý: đặt bánh kem dâu, socola, trà xanh online, giao tận nơi.">
   <meta name="google-site-verification" content="m3QgWx1tMtsBj7xXZ_QuGU1ZgkpoNpic6W9aG0ps4Kg" />
-  <meta name="description" content="Tiệm Bánh Kem: đặt bánh kem dâu, socola, trà xanh online, giao tận nơi.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --hong-dam:#a8114f; --hong:#c2185b; --hong-nhat:#fce4ec; --nen:#f4f4f6; }
+    body { background:var(--nen); font-family:"Segoe UI",Roboto,Arial,sans-serif; color:#2b2b33; }
+    .topbar { background:linear-gradient(90deg,#96104a,#c2185b); color:#fff; }
+    .topbar .brand { display:flex; align-items:center; gap:14px; color:#fff; text-decoration:none; }
+    .topbar .logo { width:46px; height:46px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; }
+    .topbar .ten { font-size:1.45rem; font-weight:800; letter-spacing:.5px; margin:0; }
+    .topbar .chao { font-weight:600; font-size:.92rem; }
+    .btn-pill { background:#fff; color:var(--hong-dam); border:0; border-radius:8px; padding:6px 16px; font-weight:600; text-decoration:none; font-size:.9rem; }
+    .btn-pill:hover { background:var(--hong-nhat); color:var(--hong-dam); }
+    .tabs { background:#fff; border-bottom:1px solid #e3e3e8; }
+    .tabs .container { display:flex; gap:2px; flex-wrap:wrap; }
+    .tabs a { padding:14px 22px; font-weight:700; color:#222; text-decoration:none; border-bottom:3px solid transparent; }
+    .tabs a:hover { background:var(--nen); }
+    .tabs a.active { color:var(--hong-dam); border-bottom-color:var(--hong); background:var(--hong-nhat); }
+    .tieu-de { color:var(--hong-dam); font-weight:800; font-size:1.35rem; margin:0 0 14px; }
+    .the { background:#fff; border:1px solid #e6e6ec; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+    .bang { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid #e6e6ec; border-radius:12px; overflow:hidden; }
+    .bang th { background:var(--hong-nhat); color:#3a3a44; font-weight:700; text-align:center; padding:12px 10px; border-bottom:1px solid #f3c4d4; }
+    .bang td { padding:12px 10px; border-bottom:1px solid #f0f0f4; vertical-align:middle; }
+    .bang tr:last-child td { border-bottom:0; }
+    .bang tbody tr:hover td { background:#fff7fa; }
+    .bang .so { text-align:right; white-space:nowrap; }
+    .bang .giua { text-align:center; }
+    .btn-hong { background:var(--hong); color:#fff; border:0; border-radius:10px; font-weight:700; padding:8px 18px; }
+    .btn-hong:hover { background:var(--hong-dam); color:#fff; }
+    .btn-hong:disabled { background:#d9a3b9; }
+    .btn-vien { background:#fff; color:var(--hong-dam); border:1px solid #e0b3c6; border-radius:10px; font-weight:600; padding:6px 14px; }
+    .btn-vien:hover { background:var(--hong-nhat); color:var(--hong-dam); }
+    .gia { color:var(--hong-dam); font-weight:800; font-size:1.25rem; }
+    .banh { padding:18px; height:100%; display:flex; flex-direction:column; }
+    .banh .anh { height:120px; border-radius:10px; background:linear-gradient(135deg,#fde4ee,#fff3f7); display:flex; align-items:center; justify-content:center; font-size:56px; margin-bottom:12px; }
+    .nhan { display:inline-block; padding:3px 12px; border-radius:999px; font-size:.8rem; font-weight:700; }
+    .nhan-dat { background:#fff3cd; color:#7a5b00; }
+    .nhan-lam { background:#d9ecff; color:#0b4f8a; }
+    .nhan-giao { background:#d8f3dc; color:#1b6b34; }
+    .nhan-huy { background:#ececf0; color:#666; }
+    .het { color:#b3261e; font-weight:700; }
+    .form-control:focus,.form-select:focus { border-color:var(--hong); box-shadow:0 0 0 .2rem rgba(194,24,91,.15); }
+    .danh-gia { padding:12px 14px; border-bottom:1px solid #f0f0f4; }
+    .danh-gia:last-child { border-bottom:0; }
+    .sao { color:#f5a623; letter-spacing:1px; }
+    .khung-dn { max-width:440px; margin:40px auto; padding:30px; }
+    footer.chan { text-align:center; color:#888; padding:26px 0; font-size:.85rem; }
+  </style>
 </head>
 <body>
-<nav th:fragment="nav" class="navbar navbar-dark bg-dark px-3">
-  <a class="navbar-brand" href="/">🎂 Tiệm Bánh Kem</a>
-  <div class="d-flex gap-2 align-items-center text-white">
-    <a sec:authorize="hasRole('KHACH')" class="btn btn-outline-light btn-sm" href="/khach/don-hang">Đơn của tôi</a>
-    <a sec:authorize="hasRole('ADMIN')" class="btn btn-outline-light btn-sm" href="/admin/don-hang">Đơn hàng</a>
-    <a sec:authorize="hasRole('ADMIN')" class="btn btn-outline-light btn-sm" href="/admin/san-pham">Kho &amp; giá</a>
-    <span sec:authorize="isAuthenticated()" sec:authentication="name"></span>
-    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
-      <button class="btn btn-danger btn-sm">Đăng xuất</button></form>
-    <a sec:authorize="!isAuthenticated()" class="btn btn-light btn-sm" href="/login">Đăng nhập</a>
-    <a sec:authorize="!isAuthenticated()" class="btn btn-warning btn-sm" href="/register">Đăng ký</a>
-  </div>
-</nav>
+<header th:fragment="nav(active)">
+  <div class="topbar"><div class="container d-flex justify-content-between align-items-center py-3 flex-wrap gap-2">
+    <a href="/" class="brand">
+      <span class="logo">🎂</span>
+      <h1 class="ten">CỬA HÀNG BÁNH KEM HƯNG LÝ</h1>
+    </a>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="chao" sec:authorize="isAuthenticated()">Xin chào, <span sec:authentication="name"></span>
+        <span sec:authorize="hasRole('ADMIN')">(Quản lý)</span><span sec:authorize="hasRole('KHACH')">(Khách hàng)</span></span>
+      <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
+        <button class="btn-pill">Đăng xuất</button></form>
+      <a sec:authorize="!isAuthenticated()" class="btn-pill" href="/login">Đăng nhập</a>
+      <a sec:authorize="!isAuthenticated()" class="btn-pill" href="/register">Đăng ký</a>
+    </div>
+  </div></div>
+  <div class="tabs"><div class="container">
+    <a href="/" th:classappend="${active == 'home'} ? 'active'">Cửa hàng</a>
+    <a sec:authorize="hasRole('KHACH')" href="/khach/don-hang" th:classappend="${active == 'donCuaToi'} ? 'active'">Đơn của tôi</a>
+    <a sec:authorize="hasRole('ADMIN')" href="/admin/don-hang" th:classappend="${active == 'don'} ? 'active'">Hóa đơn</a>
+    <a sec:authorize="hasRole('ADMIN')" href="/admin/san-pham" th:classappend="${active == 'kho'} ? 'active'">Sản phẩm &amp; kho</a>
+  </div></div>
+</header>
 <div th:fragment="thongbao" class="container mt-3">
-  <div th:if="${loi}" class="alert alert-danger" th:text="${loi}"></div>
-  <div th:if="${ok}" class="alert alert-success" th:text="${ok}"></div>
+  <div th:if="${loi}" class="alert alert-danger mb-0" th:text="${loi}"></div>
+  <div th:if="${ok}" class="alert alert-success mb-0" th:text="${ok}"></div>
 </div>
 </body></html>

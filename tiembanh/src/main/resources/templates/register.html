@@ -2,16 +2,17 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments :: head('Đăng ký')}"></head>
 <body>
-<nav th:replace="~{fragments :: nav}"></nav>
+<header th:replace="~{fragments :: nav('')}"></header>
 <div th:replace="~{fragments :: thongbao}"></div>
-<div class="container mt-4" style="max-width:420px">
-  <h3>Đăng ký khách hàng</h3>
+<div class="the khung-dn">
+  <h2 class="tieu-de text-center">Đăng ký khách hàng</h2>
   <form th:action="@{/register}" method="post">
-    <input name="tenDangNhap" class="form-control mb-2" placeholder="Tên đăng nhập" required>
-    <input name="matKhau" type="password" class="form-control mb-2" placeholder="Mật khẩu" required minlength="6">
-    <input name="hoTen" class="form-control mb-2" placeholder="Họ tên" required>
-    <input name="soDienThoai" class="form-control mb-2" placeholder="Số điện thoại" required>
-    <input name="diaChi" class="form-control mb-2" placeholder="Địa chỉ giao hàng" required>
-    <button class="btn btn-warning w-100">Đăng ký</button>
+    <input name="tenDangNhap" class="form-control mb-3" placeholder="Tên đăng nhập" required>
+    <input name="matKhau" type="password" class="form-control mb-3" placeholder="Mật khẩu (từ 6 ký tự)" required minlength="6">
+    <input name="hoTen" class="form-control mb-3" placeholder="Họ tên" required>
+    <input name="soDienThoai" class="form-control mb-3" placeholder="Số điện thoại" required>
+    <input name="diaChi" class="form-control mb-3" placeholder="Địa chỉ giao hàng" required>
+    <button class="btn-hong w-100 py-2">Đăng ký</button>
   </form>
+  <p class="text-center mt-3 mb-0 small">Đã có tài khoản? <a href="/login" style="color:var(--hong-dam)">Đăng nhập</a></p>
 </div></body></html>
