@@ -11,7 +11,8 @@
       <div class="row g-3">
         <div class="col-md-6" th:each="s : ${sanPhams}">
           <div class="the banh">
-            <div class="anh">🍰</div>
+            <div class="anh"><img th:src="'/images/banh-' + ${s.id} + '.jpg'" th:data-id="${s.id}" alt=""
+              onerror="this.onerror=null;this.src='/images/banh-'+this.dataset.id+'.svg'"></div>
             <h5 class="fw-bold mb-1" th:text="${s.ten}"></h5>
             <p class="text-secondary small flex-grow-1" th:text="${s.moTa}"></p>
             <div class="d-flex justify-content-between align-items-end mb-3">
