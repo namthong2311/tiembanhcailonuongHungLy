@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Giỏ hàng')}"></head>
+<body>
+<header th:replace="~{fragments :: nav('gio')}"></header>
+<div th:replace="~{fragments :: thongbao}"></div>
+<div class="container my-4">
+  <h2 class="tieu-de">Giỏ hàng của tôi</h2>
+  <table class="bang">
+    <thead><tr><th style="width:90px">Ảnh</th><th>Tên bánh</th><th>Đơn giá</th><th style="width:170px">Số lượng</th><th>Thành tiền</th><th style="width:90px"></th></tr></thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(dong)}"><td colspan="6" class="giua text-secondary py-4">Giỏ hàng đang trống. <a href="/" style="color:var(--hong-dam)">Chọn bánh</a></td></tr>
+    <tr th:each="d : ${dong}">
+      <td class="giua"><img th:src="@{${d.sanPham.hinhAnh}}" alt="" style="width:72px;height:54px;object-fit:cover;border-radius:8px"></td>
+      <td class="fw-semibold" th:text="${d.sanPham.tenSP}"></td>
+      <td class="so" th:text="${#numbers.formatDecimal(d.sanPham.giaBan,0,'POINT',0,'COMMA')} + ' đ'"></td>
+      <td>
+        <form th:action="@{/khach/gio-hang/sua}" method="post" class="d-flex gap-1 m-0">
+          <input type="hidden" name="sanPhamId" th:value="${d.sanPham.maSP}">
+          <input type="number" name="soLuong" th:value="${d.soLuong}" min="1" th:max="${d.sanPham.soLuongTon}" class="form-control form-control-sm">
+          <button class="btn-vien">Cập nhật</button>
+        </form>
+      </td>
+      <td class="so fw-bold" th:text="${#numbers.formatDecimal(d.thanhTien,0,'POINT',0,'COMMA')} + ' đ'"></td>
+      <td class="giua">
+        <form th:action="@{/khach/gio-hang/xoa}" method="post" class="m-0">
+          <input type="hidden" name="sanPhamId" th:value="${d.sanPham.maSP}">
+          <button class="btn-vien">Bỏ</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <div class="d-flex justify-content-between align-items-center mt-3" th:unless="${#lists.isEmpty(dong)}">
+    <div class="fs-5">TỔNG TIỀN: <span class="gia" th:text="${#numbers.formatDecimal(tong,0,'POINT',0,'COMMA')} + ' đ'"></span></div>
+    <form th:action="@{/khach/dat-hang}" method="post" class="m-0">
+      <button class="btn-hong px-4 py-2">THANH TOÁN &amp; LẬP HÓA ĐƠN</button>
+    </form>
+  </div>
+</div></body></html>

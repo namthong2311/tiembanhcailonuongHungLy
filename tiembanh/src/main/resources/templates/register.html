@@ -7,11 +7,11 @@
 <div class="the khung-dn">
   <h2 class="tieu-de text-center">Đăng ký khách hàng</h2>
   <form th:action="@{/register}" method="post">
-    <input name="tenDangNhap" class="form-control mb-3" placeholder="Tên đăng nhập" required>
+    <input name="tenDangNhap" class="form-control mb-3" placeholder="Tên đăng nhập" required maxlength="30">
     <input name="matKhau" type="password" class="form-control mb-3" placeholder="Mật khẩu (từ 6 ký tự)" required minlength="6">
-    <input name="hoTen" class="form-control mb-3" placeholder="Họ tên" required>
-    <input name="soDienThoai" class="form-control mb-3" placeholder="Số điện thoại" required>
-    <input name="diaChi" class="form-control mb-3" placeholder="Địa chỉ giao hàng" required>
+    <input name="hoTen" class="form-control mb-3" placeholder="Họ tên" required maxlength="50">
+    <input name="soDienThoai" class="form-control mb-3" placeholder="Số điện thoại (10 số)" required maxlength="10" pattern="[0-9]{9,10}" title="Nhập 9 hoặc 10 chữ số">
+    <input name="diaChi" class="form-control mb-3" placeholder="Địa chỉ giao hàng" required maxlength="100">
     <button class="btn-hong w-100 py-2">Đăng ký</button>
   </form>
   <p class="text-center mt-3 mb-0 small">Đã có tài khoản? <a href="/login" style="color:var(--hong-dam)">Đăng nhập</a></p>

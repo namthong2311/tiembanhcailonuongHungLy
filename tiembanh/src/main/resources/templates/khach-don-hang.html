@@ -1,30 +1,34 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Đơn của tôi')}"></head>
+<head th:replace="~{fragments :: head('Hóa đơn của tôi')}"></head>
 <body>
 <header th:replace="~{fragments :: nav('donCuaToi')}"></header>
 <div th:replace="~{fragments :: thongbao}"></div>
 <div class="container my-4">
-  <h2 class="tieu-de">Đơn hàng của tôi</h2>
+  <h2 class="tieu-de">Hóa đơn của tôi</h2>
   <table class="bang">
-    <thead><tr><th>Mã</th><th>Bánh</th><th>SL</th><th>Tổng tiền</th><th>Ngày đặt</th><th>Trạng thái</th><th></th></tr></thead>
+    <thead><tr><th>Mã HD</th><th>Ngày lập</th><th>Các bánh đã mua</th><th>Tổng tiền</th><th>Trạng thái</th><th></th></tr></thead>
     <tbody>
-    <tr th:if="${#lists.isEmpty(donHangs)}"><td colspan="7" class="giua text-secondary py-4">Bạn chưa có đơn hàng nào.</td></tr>
-    <tr th:each="d : ${donHangs}">
-      <td class="giua" th:text="${d.id}"></td>
-      <td th:text="${d.sanPham.ten}"></td>
-      <td class="giua" th:text="${d.soLuong}"></td>
+    <tr th:if="${#lists.isEmpty(hoaDons)}"><td colspan="6" class="giua text-secondary py-4">Bạn chưa có hóa đơn nào.</td></tr>
+    <tr th:each="d : ${hoaDons}">
+      <td class="giua" th:text="${d.maHD}"></td>
+      <td class="giua" th:text="${#temporals.format(d.ngayLap,'dd/MM/yyyy HH:mm')}"></td>
+      <td>
+        <div th:each="c : ${d.chiTiet}">
+          <span th:text="${c.sanPham.tenSP}"></span> x <b th:text="${c.soLuong}"></b>
+          <span class="text-secondary small" th:text="'(' + ${#numbers.formatDecimal(c.thanhTien,0,'POINT',0,'COMMA')} + ' đ)'"></span>
+        </div>
+      </td>
       <td class="so fw-bold" th:text="${#numbers.formatDecimal(d.tongTien,0,'POINT',0,'COMMA')} + ' đ'"></td>
-      <td class="giua" th:text="${#temporals.format(d.ngayDat,'dd/MM/yyyy HH:mm')}"></td>
       <td class="giua" th:switch="${d.trangThai}">
-        <span th:case="'DA_DAT'" class="nhan nhan-dat">Đã đặt</span>
-        <span th:case="'DANG_LAM'" class="nhan nhan-lam">Đang làm</span>
-        <span th:case="'DA_GIAO'" class="nhan nhan-giao">Đã giao</span>
-        <span th:case="'DA_HUY'" class="nhan nhan-huy">Đã hủy</span>
+        <span th:case="'Đã đặt'" class="nhan nhan-dat">Đã đặt</span>
+        <span th:case="'Đang làm'" class="nhan nhan-lam">Đang làm</span>
+        <span th:case="'Đã giao'" class="nhan nhan-giao">Đã giao</span>
+        <span th:case="'Đã hủy'" class="nhan nhan-huy">Đã hủy</span>
         <span th:case="*" class="nhan nhan-huy" th:text="${d.trangThai}"></span>
       </td>
       <td class="giua">
-        <form th:if="${d.trangThai == 'DA_DAT'}" th:action="@{/khach/huy/{id}(id=${d.id})}" method="post" class="m-0">
+        <form th:if="${d.trangThai == 'Đã đặt'}" th:action="@{/khach/huy/{id}(id=${d.maHD})}" method="post" class="m-0">
           <button class="btn-vien">Hủy đơn</button>
         </form>
       </td>

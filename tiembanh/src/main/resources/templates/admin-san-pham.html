@@ -7,17 +7,18 @@
 <div class="container my-4">
   <h2 class="tieu-de">Tồn kho và giá bán</h2>
   <table class="bang">
-    <thead><tr><th style="width:70px">Mã</th><th>Tên bánh</th><th style="width:220px">Giá bán (đ)</th><th style="width:160px">Tồn kho</th><th style="width:110px"></th></tr></thead>
+    <thead><tr><th style="width:70px">Mã SP</th><th>Tên bánh</th><th>Loại</th><th style="width:210px">Giá bán (đ)</th><th style="width:150px">Tồn kho</th><th style="width:110px"></th></tr></thead>
     <tbody>
     <tr th:each="s : ${sanPhams}">
-      <td class="giua" th:text="${s.id}"></td>
-      <td class="fw-semibold" th:text="${s.ten}"></td>
-      <td><input name="gia" type="number" min="0" step="1000" th:value="${s.gia.longValue()}"
-                 th:attr="form='f' + ${s.id}" class="form-control text-end"></td>
-      <td><input name="tonKho" type="number" min="0" th:value="${s.tonKho}"
-                 th:attr="form='f' + ${s.id}" class="form-control text-end"></td>
+      <td class="giua" th:text="${s.maSP}"></td>
+      <td class="fw-semibold" th:text="${s.tenSP}"></td>
+      <td class="giua" th:text="${s.loaiBanh != null} ? ${s.loaiBanh.tenLoai} : ''"></td>
+      <td><input name="gia" type="number" min="0" step="1000" th:value="${s.giaBan.longValue()}"
+                 th:attr="form='f' + ${s.maSP}" class="form-control text-end"></td>
+      <td><input name="tonKho" type="number" min="0" th:value="${s.soLuongTon}"
+                 th:attr="form='f' + ${s.maSP}" class="form-control text-end"></td>
       <td class="giua">
-        <form th:id="'f' + ${s.id}" th:action="@{/admin/san-pham/{id}(id=${s.id})}" method="post" class="m-0">
+        <form th:id="'f' + ${s.maSP}" th:action="@{/admin/san-pham/{id}(id=${s.maSP})}" method="post" class="m-0">
           <button class="btn-hong">Lưu</button>
         </form>
       </td>

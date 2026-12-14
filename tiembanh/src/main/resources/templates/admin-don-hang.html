@@ -8,29 +8,34 @@
   <h2 class="tieu-de">Tất cả hóa đơn</h2>
   <div class="table-responsive">
   <table class="bang">
-    <thead><tr><th>Mã</th><th>Khách hàng</th><th>SĐT</th><th>Địa chỉ</th><th>Bánh</th><th>SL</th><th>Tổng tiền</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
+    <thead><tr><th>Mã HD</th><th>Ngày lập</th><th>Khách hàng</th><th>SĐT</th><th>Địa chỉ</th><th>Các bánh đã mua</th><th>Tổng tiền</th><th>Nhân viên</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
     <tbody>
-    <tr th:if="${#lists.isEmpty(donHangs)}"><td colspan="9" class="giua text-secondary py-4">Chưa có đơn hàng nào.</td></tr>
-    <tr th:each="d : ${donHangs}">
-      <td class="giua" th:text="${d.id}"></td>
-      <td th:text="${d.khach.hoTen}"></td>
-      <td th:text="${d.khach.soDienThoai}"></td>
-      <td th:text="${d.khach.diaChi}"></td>
-      <td th:text="${d.sanPham.ten}"></td>
-      <td class="giua" th:text="${d.soLuong}"></td>
+    <tr th:if="${#lists.isEmpty(hoaDons)}"><td colspan="10" class="giua text-secondary py-4">Chưa có hóa đơn nào.</td></tr>
+    <tr th:each="d : ${hoaDons}">
+      <td class="giua" th:text="${d.maHD}"></td>
+      <td class="giua" th:text="${#temporals.format(d.ngayLap,'dd/MM/yyyy HH:mm')}"></td>
+      <td th:text="${d.khachHang != null} ? ${d.khachHang.hoTen} : 'Khách lẻ'"></td>
+      <td th:text="${d.khachHang != null} ? ${d.khachHang.soDienThoai} : ''"></td>
+      <td th:text="${d.khachHang != null} ? ${d.khachHang.diaChi} : ''"></td>
+      <td>
+        <div th:each="c : ${d.chiTiet}">
+          <span th:text="${c.sanPham.tenSP}"></span> x <b th:text="${c.soLuong}"></b>
+        </div>
+      </td>
       <td class="so fw-bold" th:text="${#numbers.formatDecimal(d.tongTien,0,'POINT',0,'COMMA')} + ' đ'"></td>
+      <td th:text="${d.nhanVien != null} ? ${d.nhanVien.hoTen} : '-'"></td>
       <td class="giua" th:switch="${d.trangThai}">
-        <span th:case="'DA_DAT'" class="nhan nhan-dat">Đã đặt</span>
-        <span th:case="'DANG_LAM'" class="nhan nhan-lam">Đang làm</span>
-        <span th:case="'DA_GIAO'" class="nhan nhan-giao">Đã giao</span>
-        <span th:case="'DA_HUY'" class="nhan nhan-huy">Đã hủy</span>
+        <span th:case="'Đã đặt'" class="nhan nhan-dat">Đã đặt</span>
+        <span th:case="'Đang làm'" class="nhan nhan-lam">Đang làm</span>
+        <span th:case="'Đã giao'" class="nhan nhan-giao">Đã giao</span>
+        <span th:case="'Đã hủy'" class="nhan nhan-huy">Đã hủy</span>
         <span th:case="*" class="nhan nhan-huy" th:text="${d.trangThai}"></span>
       </td>
       <td>
-        <form th:if="${d.trangThai != 'DA_HUY'}" th:action="@{/admin/don-hang/{id}/trang-thai(id=${d.id})}" method="post" class="d-flex gap-1 m-0">
+        <form th:if="${d.trangThai != 'Đã hủy'}" th:action="@{/admin/don-hang/{id}/trang-thai(id=${d.maHD})}" method="post" class="d-flex gap-1 m-0">
           <select name="trangThai" class="form-select form-select-sm">
-            <option value="DANG_LAM" th:selected="${d.trangThai == 'DANG_LAM'}">Đang làm</option>
-            <option value="DA_GIAO" th:selected="${d.trangThai == 'DA_GIAO'}">Đã giao</option>
+            <option value="Đang làm" th:selected="${d.trangThai == 'Đang làm'}">Đang làm</option>
+            <option value="Đã giao" th:selected="${d.trangThai == 'Đã giao'}">Đã giao</option>
           </select>
           <button class="btn-hong btn-sm py-1 px-3">Lưu</button>
         </form>

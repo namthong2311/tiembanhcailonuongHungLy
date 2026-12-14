@@ -11,20 +11,19 @@
       <div class="row g-3">
         <div class="col-md-6" th:each="s : ${sanPhams}">
           <div class="the banh">
-            <div class="anh"><img th:src="'/images/banh-' + ${s.id} + '.jpg'" th:data-id="${s.id}" alt=""
-              onerror="this.onerror=null;this.src='/images/banh-'+this.dataset.id+'.svg'"></div>
-            <h5 class="fw-bold mb-1" th:text="${s.ten}"></h5>
-            <p class="text-secondary small flex-grow-1" th:text="${s.moTa}"></p>
+            <div class="anh"><img th:src="@{${s.hinhAnh}}" alt=""></div>
+            <h5 class="fw-bold mb-1" th:text="${s.tenSP}"></h5>
+            <p class="text-secondary small flex-grow-1" th:text="${s.loaiBanh != null} ? ${s.loaiBanh.tenLoai} : ''"></p>
             <div class="d-flex justify-content-between align-items-end mb-3">
-              <span class="gia" th:text="${#numbers.formatDecimal(s.gia,0,'POINT',0,'COMMA')} + ' đ'"></span>
-              <span class="small" th:classappend="${s.tonKho == 0} ? 'het'">
-                <span th:if="${s.tonKho > 0}">Tồn kho: <b th:text="${s.tonKho}"></b></span>
-                <span th:if="${s.tonKho == 0}">Hết hàng</span></span>
+              <span class="gia" th:text="${#numbers.formatDecimal(s.giaBan,0,'POINT',0,'COMMA')} + ' đ'"></span>
+              <span class="small" th:classappend="${s.soLuongTon == 0} ? 'het'">
+                <span th:if="${s.soLuongTon > 0}">Tồn kho: <b th:text="${s.soLuongTon}"></b></span>
+                <span th:if="${s.soLuongTon == 0}">Hết hàng</span></span>
             </div>
-            <form sec:authorize="hasRole('KHACH')" th:action="@{/khach/dat-mua}" method="post" class="d-flex gap-2">
-              <input type="hidden" name="sanPhamId" th:value="${s.id}">
-              <input type="number" name="soLuong" value="1" min="1" th:max="${s.tonKho}" class="form-control" style="width:90px">
-              <button class="btn-hong flex-grow-1" th:disabled="${s.tonKho == 0}">Đặt mua</button>
+            <form sec:authorize="hasRole('KHACH')" th:action="@{/khach/gio-hang/them}" method="post" class="d-flex gap-2">
+              <input type="hidden" name="sanPhamId" th:value="${s.maSP}">
+              <input type="number" name="soLuong" value="1" min="1" th:max="${s.soLuongTon}" class="form-control" style="width:90px">
+              <button class="btn-hong flex-grow-1" th:disabled="${s.soLuongTon == 0}">Thêm vào giỏ</button>
             </form>
             <a sec:authorize="!isAuthenticated()" href="/login" class="btn-vien text-center text-decoration-none">Đăng nhập để mua</a>
             <span sec:authorize="hasRole('ADMIN')" class="text-secondary small">Tài khoản quản lý không đặt mua.</span>
@@ -48,7 +47,7 @@
         <div th:if="${#lists.isEmpty(danhGias)}" class="p-3 text-secondary">Chưa có đánh giá nào.</div>
         <div th:each="d : ${danhGias}" class="danh-gia">
           <div class="d-flex justify-content-between">
-            <b th:text="${d.khach.hoTen}"></b>
+            <b th:text="${d.khachHang.hoTen}"></b>
             <span class="sao" th:text="${'★'.repeat(d.soSao) + '☆'.repeat(5 - d.soSao)}"></span>
           </div>
           <div class="small text-secondary" th:text="${#temporals.format(d.ngayTao,'dd/MM/yyyy HH:mm')}"></div>
